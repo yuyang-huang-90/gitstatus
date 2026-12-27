@@ -377,6 +377,8 @@ fi
 cd -- "$workdir"
 command tar -xzf "$libgit2_tarball"
 command mv -- libgit2-"$libgit2_version" libgit2
+# Without the ceiling, git apply silently does nothing if $workdir is in a git repo.
+GIT_CEILING_DIRECTORIES="$workdir" command git -C libgit2 apply -- "$outdir"/deps/libgit2-partialclone.patch
 command mkdir libgit2/build
 cd libgit2/build
 

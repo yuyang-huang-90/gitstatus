@@ -1,0 +1,23 @@
+diff --git a/src/repository.c b/src/repository.c
+index 4487e5604..9ae105574 100644
+--- a/src/repository.c
++++ b/src/repository.c
+@@ -1390,12 +1390,17 @@ static int check_valid_extension(const git_config_entry *entry, void *payload)
+ 	 *
+ 	 * Accepting preciousobjects is only safe within the context of gitstatusd because
+ 	 * it never modifies the repository.
++	 *
++	 * Accepting partialclone is meant for clones that only leave out blobs (blob:none or
++	 * blob:limit, as made by `repo sync --partial-clone`). They have all commits and
++	 * trees. If HEAD's tree is missing (possible with tree:0), the status can be wrong.
+ 	 * 
+ 	 * !!! DO NOT UPSTREAM !!!
+ 	 * 
+ 	 */
+ 	if (!strcmp(entry->name, "extensions.noop") ||
+-	    !strcmp(entry->name, "extensions.preciousobjects"))
++	    !strcmp(entry->name, "extensions.preciousobjects") ||
++	    !strcmp(entry->name, "extensions.partialclone"))
+ 		return 0;
+ 
+ 	git_error_set(GIT_ERROR_REPOSITORY, "unsupported extension name %s", entry->name);

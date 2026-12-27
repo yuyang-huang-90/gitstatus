@@ -10,6 +10,15 @@ case is to enable fast git prompt in interactive shells.
 Heavy lifting is done by **gitstatusd** -- a custom binary written in C++. It comes with Zsh and
 Bash bindings for integration with shell.
 
+## About this fork
+
+This is a personal mirror of [romkatv/gitstatus](https://github.com/romkatv/gitstatus) with one
+change: `gitstatusd` can open partial clones made by `repo sync --partial-clone`. `./build` applies
+[a small libgit2 patch](deps/libgit2-partialclone.patch) for this.
+
+To get the change, clone this repo and run `./build -w`. The automatic download still fetches the
+upstream binary, which doesn't have it.
+
 ## Table of Contents
 
 1. [Using from Zsh](#using-from-zsh)
